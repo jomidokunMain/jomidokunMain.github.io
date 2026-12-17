@@ -8,3 +8,4 @@ old_files/
 
 /.quarto/
 **/*.quarto_ipynb
+project_dump/*

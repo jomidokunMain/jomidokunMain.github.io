@@ -143,6 +143,9 @@ exclude:
   - log
   - node_modules
   - package.json
+  - quarto
+  - trust-transfer-demo.qmd
+  - trust-transfer-demo_files
   - tmp
   - vendor
 keep_files:

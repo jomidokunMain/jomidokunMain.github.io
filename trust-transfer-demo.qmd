@@ -1,0 +1,104 @@
+---
+title: "Trust Transfer: Quarto Publishing Demo"
+subtitle: "A reproducible report template with synthetic data"
+author: "Jesudara Omidokun"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+execute:
+  echo: true
+---
+
+::: {.callout-warning}
+**Demonstration only.** Every value in this report is fabricated for testing the publishing workflow. This is not an analysis of the Trust Transfer research project and contains no study findings.
+:::
+
+## Project overview
+
+This page demonstrates how a Quarto report can explain a research question, document an analysis workflow, show executable code, and present its outputs on a static website.
+
+The real Trust Transfer research project asks how trust may carry over when people move between automated-driving systems or interface designs. This demo does not use the project's files or data.
+
+## Example project layout
+
+The following is a suggested organization, not an inventory of the real project:
+
+```text
+trust-transfer/
+├── README.md
+├── data/
+│   ├── raw/                 # restricted; do not publish
+│   └── derived/             # approved, de-identified analysis tables
+├── analysis/
+│   ├── scripts/
+│   └── report.qmd
+└── outputs/
+    └── figures/
+```
+
+Keep participant-level records and restricted materials out of a public website repository. A public report should use only content approved for release.
+
+## Example analysis workflow
+
+1. State the research question, study design, measures, and hypotheses.
+2. Document data provenance, exclusions, missingness, and any transformations.
+3. Validate the analysis table and summarize the data before modeling.
+4. Choose statistical methods that match the design and assumptions.
+5. Report effect estimates and uncertainty alongside relevant limitations.
+6. Render the report and review the published page for accidental disclosures.
+
+## Synthetic paired ratings
+
+The next cell creates twelve fabricated before-and-after scores on an illustrative 1–7 scale. The values are intentionally small and are only here to prove that Quarto executes code and includes its results.
+
+```{python}
+from statistics import mean, median, stdev
+
+trust_before = [3.8, 4.2, 5.1, 2.9, 4.5, 5.7, 3.3, 4.9, 3.7, 5.2, 4.0, 4.6]
+trust_after = [4.1, 4.0, 5.4, 3.2, 4.1, 5.3, 3.7, 4.6, 4.2, 4.9, 4.4, 4.8]
+
+if len(trust_before) != len(trust_after):
+    raise ValueError("Before and after scores must be paired.")
+
+change = [after - before for before, after in zip(trust_before, trust_after)]
+
+print(f"Paired observations: {len(change)}")
+print(f"Mean before:         {mean(trust_before):.2f}")
+print(f"Mean after:          {mean(trust_after):.2f}")
+print(f"Mean paired change:  {mean(change):+.2f}")
+print(f"Median paired change: {median(change):+.2f}")
+print(f"SD of paired change: {stdev(change):.2f}")
+```
+
+## How to read this output
+
+These are descriptive summaries of fabricated scores. The mean paired change is close to zero even though individual scores move in both directions. That is a useful reminder to show distributions and uncertainty—not just a single average.
+
+This example does not run a significance test, establish causality, or support a conclusion about drivers' trust. A real analysis would need the approved study design, validated measures, data-quality checks, and a justified statistical plan.
+
+## Good and bad statistical reporting
+
+**Good practice**
+
+- State the sample size, measure, scale, and unit of analysis.
+- Explain exclusions, missing data, transformations, and assumptions.
+- Report effect estimates with uncertainty and show relevant distributions.
+- Distinguish exploratory results from pre-specified tests.
+- Describe limitations and avoid claims beyond the study design.
+
+**Avoid**
+
+- Reporting only a p-value without the effect size or context.
+- Selecting only favorable outcomes or analyses after seeing the results.
+- Treating repeated observations from one person as independent people.
+- Describing a relationship as causal when the design does not support it.
+- Publishing participant-level data or identifying details without authorization.
+
+## Rebuild and publish
+
+The Quarto source and exact render command are documented in [`quarto/README.md`](https://github.com/jomidokunMain/jomidokunMain.github.io/blob/main/quarto/README.md). The rendered page is intended to live at `/projects/trust-transfer-demo/` on the website.

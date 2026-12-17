@@ -98,6 +98,8 @@ I am currently working on several connected research and professional-developmen
 
 **Status.** Active research project.
 
+**Report demo.** [Open the synthetic Quarto publishing walkthrough](/projects/trust-transfer-demo/). It contains example data only, not findings from this research project.
+
 ---
 
 ### Data-Driven Driver Behavior and ADAS Analysis

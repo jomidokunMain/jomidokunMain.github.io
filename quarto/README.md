@@ -18,6 +18,6 @@ Open the generated `projects\trust-transfer-demo\index.html` in a browser to pre
 
 GitHub Pages does not run Quarto for this site, so render the HTML first, then commit both the source and generated HTML and push them to the branch configured for Pages. After the Pages deployment finishes, the report should be available at:
 
-<https://jomidokunmain.github.io/projects/trust-transfer-demo/>
+[https://jomidokunmain.github.io/projects/trust-transfer-demo/](https://jomidokunmain.github.io/projects/trust-transfer-demo/)
 
 GitHub Pages is public. Do not publish participant-level data, identifiers, or research findings until they have been reviewed and approved for public release.

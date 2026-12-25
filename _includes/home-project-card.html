@@ -1,0 +1,30 @@
+{% assign p = include.project %}
+{% assign card_title = p.card_title | default: p.title %}
+{% assign card_summary = p.card_summary | default: p.excerpt | default: p.description | strip_html | strip_newlines | truncate: 150 %}
+{% assign card_image = p.card_image | default: p.header.teaser | default: p.teaser %}
+{% if card_image and card_image != empty %}
+  {% unless card_image contains '://' %}
+    {% assign card_image = card_image | relative_url %}
+  {% endunless %}
+{% endif %}
+<article class="home-project-card">
+  <a class="home-project-card__link" href="{{ p.url | relative_url }}">
+    <div class="home-project-card__media">
+      {% if card_image and card_image != empty %}
+      <img src="{{ card_image | escape }}" alt="{{ p.card_image_alt | default: '' | escape }}" loading="lazy" decoding="async" width="960" height="540">
+      {% else %}
+      <div class="home-project-card__placeholder" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+    <div class="home-project-card__body">
+      {% if p.card_category and p.card_category != empty %}
+      <p class="home-project-card__category">{{ p.card_category | escape }}</p>
+      {% endif %}
+      <h3>{{ card_title | escape }}</h3>
+      {% if card_summary != empty %}
+      <p class="home-project-card__summary">{{ card_summary | escape }}</p>
+      {% endif %}
+      <span class="home-project-card__action" aria-hidden="true">View project <span>→</span></span>
+    </div>
+  </a>
+</article>

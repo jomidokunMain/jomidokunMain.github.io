@@ -1,9 +1,13 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Projects"
 permalink: /portfolio/
 author_profile: true
 ---
 
-{% include base_path %} {% for post in site.portfolio %} {% include
-archive-single.html %} {% endfor %}
+<p>AI systems, human factors research, simulation, and engineering.</p>
+
+{% assign projects = site.portfolio | sort: "order" %}
+<div class="project-grid">
+{% for project in projects %}{% include project-card.html project=project summary=true %}{% endfor %}
+</div>

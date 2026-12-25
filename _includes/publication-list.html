@@ -1,0 +1,12 @@
+{% assign pub_limit = include.limit | default: 100 %}
+<ul class="pub-list">
+{% for pub in site.data.publications limit:pub_limit %}
+  <li class="pub-list__item">
+    <a class="pub-list__title" href="{{ pub.url }}">{{ pub.title }}</a>
+    <span class="pub-list__authors">{{ pub.authors | replace: "J. Omidokun", "<strong>J. Omidokun</strong>" }}</span>
+    <span class="pub-list__venue"><em>{{ pub.venue }}</em>{% if pub.details %}, {{ pub.details }}{% endif %}, {{ pub.year }}</span>
+    {% unless include.compact %}{% if pub.summary %}<span class="pub-list__summary">{{ pub.summary }}</span>{% endif %}{% endunless %}
+    <span class="pub-list__links">{% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">DOI</a>{% endif %}{% for l in pub.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</span>
+  </li>
+{% endfor %}
+</ul>

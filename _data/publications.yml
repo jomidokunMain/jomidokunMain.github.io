@@ -1,0 +1,47 @@
+# Newest first. The homepage shows the first three; /publications/ shows all.
+# Keep your own name written as "J. Omidokun" so it is highlighted.
+- title: "Leveraging Digital Perceptual Technologies for Analysis of Human Biomechanical Processes: A Contactless Approach for Workload Assessment"
+  authors: "J. Omidokun, D. Egeonu, B. Jia, L. Yang"
+  venue: "IISE Transactions on Occupational Ergonomics and Human Factors"
+  details: "13(1), 40-53"
+  year: 2025
+  doi: "10.1080/24725838.2025.2469076"
+  url: "https://doi.org/10.1080/24725838.2025.2469076"
+  summary: "Develops a contactless computer-vision framework for human motion and biomechanical assessment in industrial contexts, connecting digital perception, motion analysis, and ergonomic evaluation."
+  links:
+    - { label: "Project", url: "/portfolio/biomechanical-ai/" }
+    - { label: "Webpage", url: "https://jomidokunmain.github.io/Demoweb3/" }
+    - { label: "Video", url: "https://jomidokunmain.github.io/Demoweb3/parent2/leaning.html" }
+    - { label: "Code", url: "https://github.com/jomidokunMain/pose_mech" }
+    - { label: "BibTeX", url: "/files/tandf_uehf2113_1.bib" }
+
+- title: "Biomechanical Assessment of Exoskeleton Intervention for Injured and Recovering Workers: A Simulation Study of Bending Tasks"
+  authors: "D. Egeonu, B. Jia, J. Omidokun, L. Yang"
+  venue: "Proceedings of the Human Factors and Ergonomics Society Annual Meeting"
+  details: "68(1), 655-658"
+  year: 2024
+  doi: "10.1177/10711813241260302"
+  url: "https://doi.org/10.1177/10711813241260302"
+  summary: "Evaluates how passive trunk exoskeleton support may assist workers with limited trunk mobility during simulated bending tasks."
+  links:
+    - { label: "Video", url: "https://jomidokunmain.github.io/Demoweb3/parent2/bm/fullbend.html" }
+
+- title: "Design and Implementation of an Autonomous Driving System with a Deep Learning Approach on a Scaled Vehicle Platform"
+  authors: "J. Omidokun"
+  venue: "Master's thesis, University of Michigan-Dearborn (Deep Blue)"
+  year: 2022
+  doi: "10.7302/6650"
+  url: "https://deepblue.lib.umich.edu/handle/2027.42/175269"
+  summary: "Develops a scaled autonomous driving platform for research and education, integrating sensing, drive-by-wire control, and machine-learning-based autonomy."
+  links:
+    - { label: "Project", url: "/portfolio/scaled-autonomous-vehicle/" }
+    - { label: "Video", url: "https://www.youtube.com/watch?v=iN4jbnmJ2Cc" }
+    - { label: "Code", url: "https://github.com/jomidokunMain/MROVER" }
+
+- title: "Plasma generation by household microwave oven for surface modification and other emerging applications"
+  authors: "B. K. Barnes, H. Ouro-Koura, J. Derickson, S. Lebarty, J. Omidokun, et al."
+  venue: "American Journal of Physics"
+  details: "89(4), 372-382"
+  year: 2021
+  doi: "10.1119/10.0002706"
+  url: "https://doi.org/10.1119/10.0002706"

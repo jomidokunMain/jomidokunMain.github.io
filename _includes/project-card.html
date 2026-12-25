@@ -1,0 +1,10 @@
+{% include base_path %}
+{% assign p = include.project %}
+<a class="project-card" href="{{ base_path }}{{ p.url }}">
+  <span class="project-card__media">{% if p.card_image %}<img src="{{ base_path }}/images/projects/{{ p.card_image }}" alt="{{ p.card_alt | escape }}" loading="lazy">{% endif %}</span>
+  <span class="project-card__body">
+    <span class="project-card__title">{{ p.card_title | default: p.title }}</span>
+    <span class="project-card__tags">{{ p.card_tags | join: " · " }}</span>
+    {% if include.summary %}<span class="project-card__summary">{{ p.excerpt | strip_html | strip }}</span>{% endif %}
+  </span>
+</a>

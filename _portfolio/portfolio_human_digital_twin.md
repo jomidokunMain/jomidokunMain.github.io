@@ -1,7 +1,13 @@
 ---
 title: "Human Digital Twin for Adaptive Transparency in Automated Vehicles"
-excerpt: "Modeling human states such as trust, workload, attention, and reliance to support adaptive transparency in automated vehicle interaction.<br/><img src='/images/500x300.png'>"
+excerpt: "Modeling human states such as trust, workload, attention, and reliance to support adaptive transparency in automated vehicle interaction."
 collection: portfolio
+order: 70
+featured: false
+card_title: "Human Digital Twin"
+card_tags: [User modeling, Adaptive transparency]
+card_image: "human-digital-twin.svg"
+card_alt: "Diagram: loop between a person, a state model, and an adaptive interface"
 ---
 
 ## Overview

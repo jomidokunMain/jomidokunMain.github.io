@@ -8,6 +8,7 @@
 # Site Settings
 locale: "en-US"
 title: "Jesudara Omidokun | Human-Centered AI & Intelligent Transportation"
+masthead_title: "Jesudara Omidokun" # short name shown in the top bar
 title_separator: "-"
 name: &name "Jesudara Omidokun"
 description: &description "Ph.D. researcher in Human-Centered AI, Human Factors, Automated Driving, Ergonomics, and Data-Driven Intelligent Systems."

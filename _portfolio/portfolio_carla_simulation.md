@@ -3,6 +3,12 @@ title: "CARLA Simulator for Automated Driving Scenario Design"
 excerpt: "Scenario design, automated driving simulation, and tutorial development using CARLA, Unreal Engine 4, and Unreal Engine 5."
 collection: portfolio
 permalink: /portfolio/carla-simulation/
+order: 50
+featured: true
+card_title: "CARLA Driving Simulation"
+card_tags: [System integration, Python]
+card_image: "carla.svg"
+card_alt: "Diagram: simulated road scene with sensor field of view"
 ---
 
 ## Overview

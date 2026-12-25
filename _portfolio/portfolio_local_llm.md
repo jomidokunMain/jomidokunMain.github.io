@@ -5,11 +5,13 @@ collection: portfolio
 permalink: /portfolio/local-llm-systems/
 order: 10
 featured: true
+# order: 1
 card_title: "Local LLM Systems"
-card_tags: [AI engineering, Benchmarking]
-card_image: "local-llm.png"
-card_alt: "TODO"
-published: false
+card_category: "AI engineering · Model evaluation"
+card_summary: "Deploying and benchmarking local language models across inference runtimes and hardware configurations."
+card_image: "/images/portfolio/local-llm-systems.webp"
+card_image_alt: "Local LLM inference and benchmarking workflow"
+published: true
 ---
 
 <!-- Hidden draft. Fill in the sections, add the card image to /images/projects/, then delete "published: false" above. It will then take its place in the homepage grid. -->

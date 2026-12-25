@@ -5,11 +5,13 @@ collection: portfolio
 permalink: /portfolio/human-robot-interaction/
 order: 30
 featured: true
-card_title: "Human-Robot Interaction"
-card_tags: [Predictive modeling, ML]
-card_image: "human-robot-interaction.png"
-card_alt: "TODO"
-published: false
+# order: 3
+card_title: "Human–Robot Interaction"
+card_category: "Machine learning · Behavioral modeling"
+card_summary: "Modeling movement and orientation to predict whether people will interact with a social robot."
+card_image: "/images/portfolio/human-robot-interaction.webp"
+card_image_alt: "Human-robot interaction and behavioral sensing setup"
+published: true
 ---
 
 <!-- Hidden draft. Fill in the sections, add the card image to /images/projects/, then delete "published: false" above. It will then take its place in the homepage grid. -->

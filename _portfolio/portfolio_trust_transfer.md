@@ -5,10 +5,17 @@ collection: portfolio
 permalink: /portfolio/trust-transfer/
 order: 20
 featured: true
+# order: 2
 card_title: "Trust Transfer & ADAS"
-card_tags: [Human factors, Automated driving]
-card_image: "trust-transfer.svg"
-card_alt: "Diagram: trust carried from Level 2 to Level 3 automation"
+card_category: "Human-centered AI · Automated driving"
+card_summary: "Investigating how automation transitions and interface design influence driver understanding and trust."
+card_image: "/images/portfolio/trust-transfer-adas.webp"
+card_image_alt: "Automated driving simulation and human-machine interface"
+# featured: true
+# card_title: "Trust Transfer & ADAS"
+# card_tags: [Human factors, Automated driving]
+# card_image: "trust-transfer.svg"
+# card_alt: "Diagram: trust carried from Level 2 to Level 3 automation"
 ---
 
 ## Problem

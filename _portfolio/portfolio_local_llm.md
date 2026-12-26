@@ -9,7 +9,7 @@ featured: true
 card_title: "Local LLM Systems"
 card_category: "AI engineering · Model evaluation"
 card_summary: "Deploying and benchmarking local language models across inference runtimes and hardware configurations."
-card_image: "/images/portfolio/local-llm-systems.webp"
+card_image: "/images/portfolio/local-llm-systems.jpg"
 card_image_alt: "Local LLM inference and benchmarking workflow"
 published: true
 ---

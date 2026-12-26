@@ -9,7 +9,7 @@ featured: true
 card_title: "Trust Transfer & ADAS"
 card_category: "Human-centered AI · Automated driving"
 card_summary: "Investigating how automation transitions and interface design influence driver understanding and trust."
-card_image: "/images/portfolio/trust-transfer-adas.webp"
+card_image: "trust-transfer-adas.webp"
 card_image_alt: "Automated driving simulation and human-machine interface"
 # featured: true
 # card_title: "Trust Transfer & ADAS"

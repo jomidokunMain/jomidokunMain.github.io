@@ -1,0 +1,16 @@
+{% comment %}
+  Sets card_image and card_image_alt for the project in `p`. card_image may be:
+    "photo.jpg"               -> /images/projects/photo.jpg
+    "/images/any/photo.jpg"   -> used as is
+    "https://..."             -> used as is
+{% endcomment %}
+{% assign card_image = p.card_image | default: p.header.teaser | default: p.teaser %}
+{% assign card_image_alt = p.card_image_alt | default: p.card_alt | default: '' %}
+{% if card_image and card_image != empty %}
+  {% unless card_image contains '://' %}
+    {% unless card_image contains '/' %}
+      {% assign card_image = card_image | prepend: '/images/projects/' %}
+    {% endunless %}
+    {% assign card_image = card_image | relative_url %}
+  {% endunless %}
+{% endif %}

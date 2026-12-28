@@ -1,17 +1,12 @@
 {% assign p = include.project %}
 {% assign card_title = p.card_title | default: p.title %}
 {% assign card_summary = p.card_summary | default: p.excerpt | default: p.description | strip_html | strip_newlines | truncate: 150 %}
-{% assign card_image = p.card_image | default: p.header.teaser | default: p.teaser %}
-{% if card_image and card_image != empty %}
-  {% unless card_image contains '://' %}
-    {% assign card_image = card_image | relative_url %}
-  {% endunless %}
-{% endif %}
+{% include card-image-path.html %}
 <article class="home-project-card">
   <a class="home-project-card__link" href="{{ p.url | relative_url }}">
     <div class="home-project-card__media">
       {% if card_image and card_image != empty %}
-      <img src="{{ card_image | escape }}" alt="{{ p.card_image_alt | default: '' | escape }}" loading="lazy" decoding="async" width="960" height="540">
+      <img src="{{ card_image | escape }}" alt="{{ card_image_alt | escape }}" loading="lazy" decoding="async" width="960" height="540">
       {% else %}
       <div class="home-project-card__placeholder" aria-hidden="true"></div>
       {% endif %}

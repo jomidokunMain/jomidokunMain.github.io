@@ -9,7 +9,7 @@ featured: true
 card_title: "Contactless Biomechanical Assessment"
 card_category: "Computer vision · Published research"
 card_summary: "Using digital perception and human motion analysis for contactless biomechanical assessment."
-card_image: "biomechanicalAI.jpg"
+card_image: "/images/projects/biomechanicalAI.jpg"
 card_image_alt: "Computer-vision-based human pose and motion analysis"
 ---
 

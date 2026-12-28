@@ -7,7 +7,7 @@ order: 80
 featured: false
 card_title: "Driver Behavior & ADAS Analytics"
 card_tags: [Gaze analysis, Vehicle signals]
-card_image: "driver-behavior.svg"
+card_image: "/images/projects/driver-behavior.svg"
 card_alt: "Diagram: gaze and vehicle signal traces"
 ---
 

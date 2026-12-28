@@ -7,7 +7,7 @@ order: 50
 featured: true
 card_title: "CARLA Driving Simulation"
 card_tags: [System integration, Python]
-card_image: "carlaorginal.jpg"
+card_image: "/images/projects/carlaorginal.jpg"
 card_alt: "Diagram: simulated road scene with sensor field of view"
 ---
 

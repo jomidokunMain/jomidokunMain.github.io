@@ -8,7 +8,7 @@ featured: true
 card_title: "Local LLM Systems"
 card_category: "AI engineering · Model evaluation"
 card_summary: "Deploying and benchmarking local language models across inference runtimes and hardware configurations."
-card_image: "local-llm-systems.jpg"
+card_image: "/images/projects/local-llm-systems.jpg"
 card_image_alt: "Local LLM inference and benchmarking workflow"
 published: true
 ---
@@ -27,12 +27,12 @@ I configured Linux/WSL2, deployed quantized models, built a reusable Python infe
 
 ## Technical Approach
 
-| Design choice | Rationale |
-| --- | --- |
-| Ollama + Qwen3 | Establish a working local inference baseline with minimal configuration and compare 1.7B, 4B and 8B model variants. |
-| Native llama.cpp + GGUF | Control CPU threads, context size, GPU layer offloading and sampling; verify identical model weights across machines. |
-| Dedicated Ubuntu computer | Reuse an Intel i7-7700HQ, 22 GiB of Linux RAM and NVIDIA GTX 1060 (3 GiB) for accelerated inference. |
-| Personal WSL2 environment | Retain the i7-8665U workstation for development, monitoring and analysis. |
+| Design choice             | Rationale                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Ollama + Qwen3            | Establish a working local inference baseline with minimal configuration and compare 1.7B, 4B and 8B model variants.   |
+| Native llama.cpp + GGUF   | Control CPU threads, context size, GPU layer offloading and sampling; verify identical model weights across machines. |
+| Dedicated Ubuntu computer | Reuse an Intel i7-7700HQ, 22 GiB of Linux RAM and NVIDIA GTX 1060 (3 GiB) for accelerated inference.                  |
+| Personal WSL2 environment | Retain the i7-8665U workstation for development, monitoring and analysis.                                             |
 
 I verified local HTTP inference, then controlled the exact Qwen3:1.7B Q4_K_M weights, 4,096-token context, four CPU threads, prompts and generation settings. Each configuration completed nine measured requests (concept, arithmetic and structured output) and three sustained 256-token trials. I excluded warm-up, scored quality separately and monitored GPU utilization, memory, thermals and power, alongside a CPU-only Intel RAPL energy test.
 
@@ -50,12 +50,12 @@ I verified inference after disconnecting from the internet, kept endpoints bound
 
 ## Results
 
-| Configuration | Median throughput (tokens/s) | Median latency (s) |
-| --- | ---: | ---: |
-| Personal PC — CPU | 7.34 | 7.291 |
-| Dedicated PC — CPU | 14.00 | 3.285 |
-| Dedicated PC — Hybrid (12/29 layers) | 27.43 | 1.479 |
-| Dedicated PC — GPU (29/29 layers) | **77.72** | **0.505** |
+| Configuration                        | Median throughput (tokens/s) | Median latency (s) |
+| ------------------------------------ | ---------------------------: | -----------------: |
+| Personal PC — CPU                    |                         7.34 |              7.291 |
+| Dedicated PC — CPU                   |                        14.00 |              3.285 |
+| Dedicated PC — Hybrid (12/29 layers) |                        27.43 |              1.479 |
+| Dedicated PC — GPU (29/29 layers)    |                    **77.72** |          **0.505** |
 
 Full GPU offload delivered **10.59× higher median generation throughput** and **93.1% lower median client latency** relative to the personal CPU baseline. The fixed-length sustained test independently reached 74.53 tokens/s on the dedicated GPU.
 

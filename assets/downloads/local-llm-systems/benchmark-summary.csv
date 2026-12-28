@@ -1,0 +1,9 @@
+configuration,phase,n,median_tok_s,median_latency_s,speedup_vs_personal_cpu,latency_reduction_pct
+Personal CPU,diagnostic,3,6.820148,39.333193,1.000000,0.000000
+Dedicated CPU,diagnostic,3,12.419859,21.046751,1.821054,46.491120
+Dedicated Hybrid,diagnostic,3,29.317178,8.895191,4.298613,77.385027
+Dedicated GPU,diagnostic,3,74.527753,3.487165,10.927586,91.134294
+Personal CPU,measured,9,7.341758,7.291333,1.000000,0.000000
+Dedicated CPU,measured,9,13.996331,3.284913,1.906400,54.947699
+Dedicated Hybrid,measured,9,27.430606,1.479375,3.736245,79.710497
+Dedicated GPU,measured,9,77.724407,0.505483,10.586621,93.067347

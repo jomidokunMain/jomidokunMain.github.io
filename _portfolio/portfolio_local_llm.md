@@ -11,7 +11,7 @@ card_category: "AI engineering · Model evaluation"
 card_summary: "Deploying and benchmarking local language models across inference runtimes and hardware configurations."
 card_image: "local-llm-systems.jpg"
 card_image_alt: "Local LLM inference and benchmarking workflow"
-published: true
+published: false
 ---
 
 <!-- Hidden draft. Fill in the sections, add the card image to /images/projects/, then delete "published: false" above. It will then take its place in the homepage grid. -->

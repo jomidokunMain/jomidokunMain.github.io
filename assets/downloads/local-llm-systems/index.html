@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Local AI engineering toolkit for inference architecture, memory estimation, power and energy profiling, and planned embedded hardware experiments.">
+<title>Local AI Systems | Engineering Toolkit</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f4;--surface:#fff;--ink:#173330;--muted:#556964;--line:#dce5df;--accent:#196b5a;--accent2:#d3ece2;--blue:#557da8;--gold:#9b652c;--goldbg:#fbf2e3;--danger:#9c382b;--dangerbg:#fbeee9;--shadow:0 4px 18px rgba(30,55,44,.05)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-color:transparent}button,input,select{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #77b9a4;outline-offset:2px}button{cursor:pointer}h1,h2,h3,h4,p{margin-top:0}h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.13;letter-spacing:-.05em;margin:10px 0 15px}h2{font-size:clamp(1.55rem,3.3vw,2.2rem);line-height:1.22;letter-spacing:-.03em;margin-bottom:10px}h3{font-size:1.18rem;letter-spacing:-.02em;margin-bottom:10px}h4{font-size:.95rem;margin-bottom:5px}p{margin-bottom:12px}.muted{color:var(--muted)}.small{font-size:.86rem}.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:750}.wrap{max-width:1152px;margin:auto;padding:0 28px}.nav{position:sticky;top:0;background:rgba(244,246,244,.97);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(12px)}.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:65px;gap:22px}.brand{font-weight:780;letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap}.nav-links{display:flex;align-items:center;gap:20px;overflow-x:auto;scrollbar-width:thin}.nav-links a{color:var(--muted);font-size:.9rem;font-weight:620;text-decoration:none;white-space:nowrap}.nav-links a:hover,.nav-links a:focus{color:var(--accent)}.hero{padding:46px 0 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:end}.hero p{max-width:57ch;font-size:1.05rem;color:var(--muted);margin-bottom:0}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:13px;background:white;box-shadow:var(--shadow)}.fact{padding:17px 14px;border-right:1px solid var(--line)}.fact:last-child{border:0}.fact strong{display:block;font-size:clamp(1.4rem,2.6vw,2rem);font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.05em;color:var(--accent)}.fact span{display:block;margin-top:7px;color:var(--muted);font-size:.76rem;line-height:1.4}
+section{scroll-margin-top:20px;padding:30px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:17px;margin:0 0 18px}.section-head p{max-width:75ch;margin-bottom:0;color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);min-width:0}.panel h3{margin-bottom:8px}.diagram{overflow-x:auto;padding:10px;background:#f7faf8;border:1px solid var(--line);border-radius:12px}.diagram svg{display:block;width:100%;min-width:780px;height:auto}.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 14px;font-size:.9rem;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#fff;border-color:var(--line);color:var(--accent)}.btn.secondary:hover{background:#f0f8f4}.btn:disabled{opacity:.5;cursor:not-allowed}.buttonrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.form-section{padding:13px 0;border-bottom:1px solid var(--line)}.form-section:last-child{border-bottom:0;padding-bottom:0}.form-section:first-child{padding-top:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}.fields .wide{grid-column:1/-1}label{display:block;font-size:.82rem;font-weight:680;color:var(--ink);margin:0 0 5px}.help{display:block;font-size:.75rem;color:var(--muted);margin:4px 0 0;line-height:1.45}input[type=number],input[type=text],select{width:100%;min-width:0;border:1px solid #c4d3ca;border-radius:7px;background:#fcfdfc;padding:9px 10px;color:var(--ink);font-size:.95rem;font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle;margin-right:7px}input:disabled{opacity:.5}input[type=range]{width:100%;accent-color:var(--accent)}.checkline{display:flex;align-items:center;gap:3px;font-weight:550;margin:6px 0}.pill{display:inline-block;font-size:.74rem;line-height:1.35;font-weight:680;padding:5px 9px;border-radius:999px;background:#e5f2eb;color:#1a624e}.pill.planned{background:var(--goldbg);color:#86561f}.pill.neutral{background:#e9eef3;color:#526779}.status{border:1px solid #bdd9ca;background:#eaf5ef;color:#1f5949;border-radius:8px;padding:12px 13px;margin:0 0 18px;font-size:.92rem;font-weight:660}.status.warn{border-color:#ead6ad;background:#fff5df;color:#825518}.status.bad{border-color:#e5c0b9;background:var(--dangerbg);color:var(--danger)}.status.neutral{background:#eef3f0;border-color:#d9e6df;color:var(--muted)}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}.metric{border:1px solid var(--line);border-radius:9px;background:#f9fbf9;padding:12px}.metric span{display:block;color:var(--muted);font-size:.79rem;font-weight:600;line-height:1.4}.metric strong{display:block;font-size:1.55rem;font-variant-numeric:tabular-nums;letter-spacing:-.05em;line-height:1.25;margin-top:6px;overflow-wrap:anywhere}.metric small{color:var(--muted);font-size:.75rem;display:block;margin-top:3px}.bar-row{margin:16px 0}.bar-head{display:flex;justify-content:space-between;align-items:start;gap:8px;font-size:.83rem;font-weight:650}.bar-head span:last-child{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}.bar{position:relative;background:#e7eee8;border-radius:6px;overflow:hidden;display:flex;height:20px;margin:6px 0 5px}.bar .segment{height:100%;width:0;transition:width .18s;background:var(--accent)}.bar .kv{background:#8db9c9}.bar .runtime{background:#d5a25b}.bar .over{background:#d17d6b}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-bottom:10px}.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.callout{border-left:3px solid var(--accent);background:#f0f6f1;padding:10px 12px;border-radius:0 8px 8px 0;font-size:.85rem;color:var(--muted);margin:13px 0 0}.callout.warn{border-color:#bc8946;background:#fff9ee}.equation{padding:8px 10px;background:#f4f7f5;border-radius:7px;font:13px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;color:#2d5148;margin:7px 0}details{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}summary{cursor:pointer;font-size:.9rem;font-weight:650;color:var(--accent)}details p{margin:8px 0;font-size:.83rem;color:var(--muted)}.tablewrap{position:relative;overflow-x:auto;margin-top:12px}.tablewrap table{border-collapse:collapse;width:100%;font-size:.83rem;min-width:620px}th{text-align:left;color:var(--muted);font-weight:700;background:#f5f8f5;white-space:nowrap}th,td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.tablewrap .remove{font-size:.78rem;padding:5px 8px;white-space:nowrap}.scenario-panel{margin-top:17px}.scenario-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}.link-list{display:flex;gap:12px;flex-wrap:wrap}.scope-label{font-weight:700;color:var(--accent);margin:0 0 7px;font-size:.9rem}.reference{margin-top:16px}.hardware-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.hardware{background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px;min-width:0}.hardware .pill{margin-bottom:8px}.hardware h3{font-size:1.06rem;margin:0 0 6px}.hardware p{font-size:.85rem;color:var(--muted);margin-bottom:0}.hardware a{font-size:.83rem;display:inline-block;margin-top:10px;font-weight:640}.test-plan{margin:13px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.test-plan div{border-top:2px solid #a3c9b3;padding:10px 0}.test-plan p{font-size:.85rem;color:var(--muted);margin-bottom:0}.footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.8rem}.invalid{color:var(--danger);font-size:.83rem;font-weight:650;margin:4px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.result-panel{position:sticky;top:85px}.no-js{padding:12px;background:#fff5df}.figure-caption{font-size:.83rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:850px){.wrap{padding:0 17px}.hero{grid-template-columns:1fr;gap:20px;padding-top:30px}.hero p{font-size:1rem}.grid2{grid-template-columns:1fr}.result-panel{position:static}.nav-inner{min-height:58px;align-items:start;flex-direction:column;gap:2px;padding-top:9px;padding-bottom:10px}.nav-links{gap:16px;width:100%}.nav-links a{font-size:.83rem}.section-head{align-items:start;flex-direction:column}.hardware-grid{grid-template-columns:repeat(2,1fr)}html{scroll-padding-top:110px}}
+@media(max-width:520px){.wrap{padding:0 13px}.hero{padding-top:24px}.fact{padding:13px 9px}.fact strong{font-size:1.35rem}.fact span{font-size:.7rem}.panel{padding:15px}.fields{gap:10px 8px}.fields label{font-size:.77rem}.metric strong{font-size:1.4rem}.hardware-grid,.test-plan{grid-template-columns:1fr}.scenario-row{grid-template-columns:1fr 1fr}.scenario-row .scenario-name{grid-column:1/-1}.footer{display:block}.section-head .btn{align-self:start}.diagram{padding:3px}.diagram svg{min-width:780px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .segment{transition:none}}
+@media print{.nav,button,.scenario-panel{display:none!important}.panel{break-inside:avoid;box-shadow:none}.result-panel{position:static}.wrap{max-width:none}.diagram svg{min-width:0}.grid2{grid-template-columns:1fr 1fr}body{background:white}}
+.sr-only:focus{clip:auto;clip-path:none;width:auto;height:auto;position:fixed;top:8px;left:8px;margin:0;padding:12px;background:white;color:#162437;z-index:20}
+@media(max-width:520px){.nav{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a>
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="#top">Local AI Systems</a><nav class="nav-links" aria-label="Toolkit sections"><a href="#architecture">Architecture</a><a href="#memory">Memory</a><a href="#energy">Energy</a><a href="#hardware">Hardware</a><a href="#benchmark">Benchmarks</a></nav></div></header>
+<main class="wrap" id="main">
+<div class="hero" id="top"><div><div class="kicker">Week 1 · Stage 0 · Engineering toolkit</div><h1>Local AI engineering lab</h1><p>Explore the tested inference architecture, estimate model fit and workload energy, and plan the next generation of edge hardware experiments.</p></div>
+<div class="facts" aria-label="Measured workload summary"><div class="fact"><strong>77.72</strong><span>tokens/s<br>Dedicated GPU median</span></div><div class="fact"><strong>10.59×</strong><span>speedup vs.<br>personal CPU</span></div><div class="fact"><strong>3 GiB</strong><span>GTX 1060<br>advertised VRAM</span></div></div></div>
+<noscript><p class="no-js">JavaScript is required to update the calculators and compare scenarios. The diagram, hardware plan and measured benchmark tables are still available.</p></noscript>
+<section id="architecture"><div class="section-head"><div><h2>Inference architecture</h2><p>Two independent local testbeds today; a connected development, inference and embedded lab tomorrow.</p></div><button id="download-diagram" class="btn secondary" type="button">Download SVG</button></div><div class="diagram" tabindex="0" aria-label="Scrollable architecture diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Local AI system architecture: tested setup and proposed expansion</title>
+  <desc id="archDesc">Two separately tested local inference hosts use loopback HTTP and export benchmarks to offline analysis. A proposed authenticated LAN connects a development workstation to a GPU server and a future Raspberry Pi gateway and microcontrollers. Dashed connections are not deployed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#376e67"/></marker>
+    <marker id="futureArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#9a6b35"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#243b3a} .label{font-size:13px;fill:#536b67}.heading{font-size:19px;font-weight:700}.boxTitle{font-size:17px;font-weight:700}.sub{font-size:14px;fill:#536b67}.small{font-size:12px;fill:#536b67}.state{font-size:13px;font-weight:700;letter-spacing:1.2px}.solid{fill:none;stroke:#376e67;stroke-width:2.2;marker-end:url(#arrow)}.planned{fill:none;stroke:#9a6b35;stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#futureArrow)}.futureBox{fill:#fff9ef;stroke:#b98c55;stroke-width:1.6;stroke-dasharray:6 4}
+    .sr-only:focus{clip:auto;clip-path:none;width:auto;height:auto;position:fixed;top:8px;left:8px;margin:0;padding:12px;background:white;color:#162437;z-index:20}
+@media(max-width:520px){.nav{flex-wrap:wrap}}
+</style>
+  </defs>
+  <rect x="0" y="0" width="1120" height="620" rx="18" fill="#f7faf8"/>
+  <text x="28" y="32" class="heading">Verified local testbeds</text><text x="1092" y="32" text-anchor="end" class="state" fill="#376e67">IMPLEMENTED</text>
+  <rect x="28" y="49" width="508" height="222" rx="12" fill="#e9f2fe" stroke="#a9bfd7"/>
+  <rect x="584" y="49" width="508" height="222" rx="12" fill="#e7f4ef" stroke="#a1c6b6"/>
+  <text x="48" y="77" class="boxTitle">Personal PC · WSL2 Ubuntu</text><text x="604" y="77" class="boxTitle">Dedicated PC · Native Ubuntu</text>
+  <text x="48" y="99" class="sub">i7-8665U · 23 GiB exposed RAM · CPU test</text><text x="604" y="99" class="sub">i7-7700HQ · 22 GiB RAM · GTX 1060 (3 GiB)</text>
+  <g fill="#fff" stroke="#acbfcd"><rect x="48" y="120" width="135" height="69" rx="8"/><rect x="219" y="120" width="142" height="69" rx="8"/><rect x="397" y="120" width="119" height="69" rx="8"/></g>
+  <g fill="#fff" stroke="#a1c6b6"><rect x="604" y="120" width="135" height="69" rx="8"/><rect x="775" y="120" width="142" height="69" rx="8"/><rect x="953" y="120" width="119" height="69" rx="8"/></g>
+  <g text-anchor="middle"><text x="115.5" y="146" class="boxTitle">Python client</text><text x="115.5" y="167" class="small">benchmark</text><text x="290" y="146" class="boxTitle">Ollama /</text><text x="290" y="168" class="sub">llama.cpp</text><text x="456.5" y="146" class="boxTitle">GGUF</text><text x="456.5" y="167" class="small">Qwen3 weights</text>
+  <text x="671.5" y="146" class="boxTitle">Python client</text><text x="671.5" y="167" class="small">benchmark</text><text x="846" y="146" class="boxTitle">Ollama /</text><text x="846" y="168" class="sub">llama.cpp CUDA</text><text x="1012.5" y="146" class="boxTitle">GGUF</text><text x="1012.5" y="167" class="small">Qwen3 weights</text></g>
+  <path class="solid" d="M183 155H217"/><path class="solid" d="M361 155H395"/><path class="solid" d="M739 155H773"/><path class="solid" d="M917 155H951"/>
+  <text x="48" y="212" class="label">Loopback HTTP • independent server and client</text><text x="604" y="212" class="label">Loopback HTTP • CPU / hybrid / GPU inference</text>
+  <text x="48" y="239" class="sub">Local output + timing records</text><text x="604" y="239" class="sub">Local records + NVIDIA telemetry + Intel RAPL</text>
+  <path class="solid" d="M282 271V291H403V315"/><path class="solid" d="M838 271V291H717V315"/>
+  <rect x="333" y="316" width="454" height="75" rx="11" fill="#fff" stroke="#9ab6ac"/>
+  <text x="560" y="341" class="boxTitle" text-anchor="middle">Offline analysis &amp; evidence</text><text x="560" y="362" class="sub" text-anchor="middle">JSONL / CSV → Polars → Altair → portfolio</text><text x="560" y="379" class="small" text-anchor="middle">Quality, throughput, latency, memory, power</text>
+  <path d="M28 412H1092" stroke="#a7b8b2" stroke-dasharray="5 5"/>
+  <text x="28" y="440" class="heading">Proposed connected / embedded lab</text><text x="1092" y="440" text-anchor="end" class="state" fill="#9a6b35">NOT DEPLOYED</text>
+  <rect x="28" y="457" width="205" height="84" rx="10" class="futureBox"/><rect x="282" y="457" width="190" height="84" rx="10" class="futureBox"/><rect x="522" y="457" width="205" height="84" rx="10" class="futureBox"/><rect x="777" y="457" width="315" height="84" rx="10" class="futureBox"/>
+  <g text-anchor="middle"><text x="130.5" y="486" class="boxTitle">Development PC</text><text x="130.5" y="508" class="sub">client / applications</text><text x="377" y="486" class="boxTitle">Authenticated LAN</text><text x="377" y="508" class="sub">API + access control</text><text x="624.5" y="486" class="boxTitle">Inference server</text><text x="624.5" y="508" class="sub">dedicated GTX 1060</text><text x="934.5" y="486" class="boxTitle">Edge gateway + devices</text><text x="934.5" y="508" class="sub">Raspberry Pi / ESP32 / Arduino</text><text x="934.5" y="525" class="small">sensor I/O and possible small-model tests</text></g>
+  <path class="planned" d="M233 497H280"/><path class="planned" d="M472 497H520"/><path class="planned" d="M727 497H775"/>
+  <path d="M29 572H62" stroke="#376e67" stroke-width="2.5"/><text x="72" y="577" class="label">Tested local flow</text><path d="M260 572H293" stroke="#9a6b35" stroke-width="2.5" stroke-dasharray="7 5"/><text x="303" y="577" class="label">Planned connection, not operational</text>
+  <text x="28" y="602" class="small">No public inference endpoint. Security review and device compatibility checks precede network or hardware expansion.</text>
+</svg>
+</div><p class="figure-caption">Solid paths represent locally tested workflows; dashed paths represent future integrations. The current servers are loopback-only, and the public calculator does not connect to them.</p></section>
+
+<section id="memory"><div class="section-head"><div><h2>Model memory estimator</h2><p>Estimate whether a quantized LLM fits your CPU RAM and discrete GPU VRAM before downloading or loading it. Change the model, context, allocation and hardware to test alternatives.</p></div></div>
+<div class="grid2">
+<div class="panel"><form id="memory-form" novalidate>
+<div class="form-section"><h3>Model and context</h3><div class="fields">
+<div class="wide"><label for="model-preset">Model metadata</label><select id="model-preset"><option value="qwen">Qwen3:1.7B tag — measured 2.0B, Q4_K_M</option><option value="custom">Custom GGUF / model</option></select><span class="help">Qwen3 preset uses observed GGUF size and metadata, not nominal tag alone.</span></div>
+<div><label for="params">Parameters (billions)</label><input id="params" type="number" min=".001" max="10000" step=".01" value="2"></div>
+<div><label for="weight-bits">Effective bits per weight</label><input id="weight-bits" type="number" min="1" max="64" step=".01" value="5.33"></div>
+<div class="wide"><label class="checkline" for="override"><input id="override" type="checkbox" checked>Use an actual model file size instead</label></div>
+<div><label for="file-gib">GGUF file size (GiB)</label><input id="file-gib" type="number" min=".001" max="100000" step=".01" value="1.26"></div>
+<div><label for="context">Context tokens per sequence</label><input id="context" type="number" min="1" max="10000000" step="1" value="4096"></div>
+<div><label for="layers">Transformer layers</label><input id="layers" type="number" min="1" max="1000" step="1" value="28"></div>
+<div><label for="heads">KV heads, not query heads</label><input id="heads" type="number" min="1" max="1000" step="1" value="8"></div>
+<div><label for="head-dim">KV dimension per head</label><input id="head-dim" type="number" min="1" max="2000" step="1" value="128"></div>
+<div><label for="kv-bytes">KV bytes per element</label><select id="kv-bytes"><option value="2" selected>2 — FP16 / BF16</option><option value="4">4 — FP32</option><option value="1">1 — approximate 8-bit</option><option value=".5">0.5 — approximate 4-bit</option></select></div>
+<div><label for="parallel">Concurrent sequences</label><input id="parallel" type="number" min="1" max="10000" step="1" value="1"></div>
+<div><label for="weight-offload">Weights on GPU (%)</label><input id="weight-offload" type="number" min="0" max="100" step="1" value="100"></div>
+<div><label for="kv-offload">KV cache on GPU (%)</label><input id="kv-offload" type="number" min="0" max="100" step="1" value="100"></div>
+<div><span class="help" style="margin-top:16px">Offload fractions are editable approximations; they are not layer counts.</span></div>
+</div></div>
+<div class="form-section"><h3>Hardware budgets</h3><div class="fields">
+<div class="wide"><label for="hardware-preset">Hardware profile</label><select id="hardware-preset"><option value="dedicated" selected>Dedicated PC — 22 GiB RAM, GTX 1060 (3 GiB)</option><option value="personal">Personal WSL2 PC — 23 GiB RAM, CPU-only</option><option value="pi3">Hypothetical low-memory SBC — 1 GiB, CPU-only</option><option value="pi5">Hypothetical SBC — 8 GiB, CPU-only</option><option value="custom">Custom hardware budget</option></select><span class="help">SBC budgets are illustrative, not verified Raspberry Pi configurations. Shared/unified GPU memory should not be counted twice; use a CPU-only or custom system budget.</span></div>
+<div><label for="ram">Total accessible RAM (GiB)</label><input id="ram" type="number" min="0" max="100000" step=".01" value="22"></div>
+<div><label for="vram">Discrete GPU VRAM (GiB)</label><input id="vram" type="number" min="0" max="100000" step=".01" value="3"></div>
+<div><label for="ram-reserve">RAM reserved (GiB)</label><input id="ram-reserve" type="number" min="0" max="100000" step=".01" value="4"></div>
+<div><label for="vram-reserve">VRAM reserved (GiB)</label><input id="vram-reserve" type="number" min="0" max="100000" step=".01" value=".3"></div>
+<div><label for="cpu-overhead">CPU runtime allowance (GiB)</label><input id="cpu-overhead" type="number" min="0" max="100000" step=".01" value="1"></div>
+<div><label for="gpu-overhead">GPU runtime allowance (GiB)</label><input id="gpu-overhead" type="number" min="0" max="100000" step=".01" value=".25"></div>
+</div></div>
+<div class="buttonrow"><button class="btn secondary" type="button" id="memory-reset">Reset to measured model</button></div>
+</form></div>
+<div class="panel result-panel" aria-label="Memory estimate results"><h3>Estimated memory fit</h3><div class="status" id="memory-status" role="status" aria-live="polite">Calculating…</div>
+<div class="metric-grid">
+<div class="metric"><span>Model weights</span><strong id="out-weights">—</strong><small id="weight-method">Model size</small></div>
+<div class="metric"><span>KV cache (all sequences)</span><strong id="out-kv">—</strong><small id="out-kv-mib">—</small></div>
+<div class="metric"><span>Required CPU RAM</span><strong id="out-cpu">—</strong><small id="out-cpu-budget">—</small></div>
+<div class="metric"><span>Required GPU VRAM</span><strong id="out-gpu">—</strong><small id="out-gpu-budget">—</small></div>
+</div>
+<div class="legend" aria-label="Memory composition legend"><span><b style="background:var(--accent)"></b>Weights</span><span><b style="background:#8db9c9"></b>KV cache</span><span><b style="background:#d5a25b"></b>Runtime allowance</span></div>
+<div class="bar-row"><div class="bar-head"><span>CPU RAM</span><span id="cpu-bar-label">—</span></div><div class="bar" id="cpu-bar"><span class="segment" id="cpu-weight-seg"></span><span class="segment kv" id="cpu-kv-seg"></span><span class="segment runtime" id="cpu-extra-seg"></span></div></div>
+<div class="bar-row"><div class="bar-head"><span>GPU VRAM</span><span id="gpu-bar-label">—</span></div><div class="bar" id="gpu-bar"><span class="segment" id="gpu-weight-seg"></span><span class="segment kv" id="gpu-kv-seg"></span><span class="segment runtime" id="gpu-extra-seg"></span></div></div>
+<div id="memory-error" class="invalid" aria-live="polite"></div>
+<div class="callout"><strong>Measured reference:</strong> Qwen3:1.7B Q4_K_M GGUF was about 1.26 GiB; llama.cpp reported 448 MiB KV cache at context 4,096 and one slot. C.5 full GPU offload used 1,656 MiB of GPU process memory and 1,754 MiB total board occupancy. Runtime buffers and allocation patterns differ by backend.</div>
+<details><summary>Formula, assumptions and limits</summary>
+<div class="equation">Weights ≈ parameters × 10⁹ × effective bits / 8 / 2³⁰ GiB</div><div class="equation">KV ≈ 2 × layers × KV heads × head dimension × context × sequences × bytes / 2³⁰ GiB</div>
+<p>Use the actual GGUF size when available. The KV approximation assumes standard key/value tensors; architecture, padding, sliding windows, quantization block overhead and backend cache arrangement can change the actual size. Weight and KV GPU fractions are independent estimates.</p><p>Budget = total accessible memory − reserve. The fit test adds allocated weights, KV and runtime allowances per device. GPU allowance is charged when GPU allocation is requested. The RAM calculation does not predict file-mapping duplication, staging, fragmentation, OS paging, drivers or unified-memory behavior. A fit is a planning estimate, not a loading or speed guarantee; verify with actual runtime logs and resident memory.</p>
+</details></div>
+</div>
+<div class="panel scenario-panel"><h3>Compare hardware scenarios</h3><p class="small muted">Change a hardware budget, context or allocation above and add the estimate. Comparisons exist only until this page is refreshed.</p><div class="scenario-row"><div class="scenario-name"><label for="scenario-name">Scenario name</label><input id="scenario-name" type="text" maxlength="80" placeholder="e.g. 8 GiB SBC, 2K context"></div><button class="btn" type="button" id="add-scenario">Add estimate</button><button class="btn secondary" type="button" id="clear-scenarios">Clear</button></div><p class="small muted" role="status" id="scenario-feedback" style="margin-top:8px;margin-bottom:0">No saved scenarios yet.</p>
+<div class="tablewrap" tabindex="0"><table id="scenario-table"><thead><tr><th>Scenario</th><th class="num">Context</th><th class="num">RAM required / budget</th><th class="num">VRAM required / budget</th><th>Estimate</th><th aria-label="Remove scenario"></th></tr></thead><tbody id="scenario-body"></tbody></table></div></div>
+</section>
+
+<section id="energy"><div class="section-head"><div><h2>Power and energy estimator</h2><p>Project latency and energy from observed effective throughput and average power. Keep the measurement boundary explicit: GPU board, CPU package plus GPU board, or measured whole-system wall power.</p></div></div>
+<div class="grid2">
+<div class="panel"><form id="energy-form" novalidate>
+<div class="form-section"><h3>Measurement profile</h3><div class="fields">
+<div class="wide"><label for="energy-preset">Telemetry preset</label><select id="energy-preset"><option value="gpu" selected>Full GPU offload — C.6 sustained (GPU board)</option><option value="hybrid">Hybrid offload — C.6 sustained (GPU board)</option><option value="cpu">CPU-only — C.6 sustained (GPU board)</option><option value="paired">CPU-only paired — C.6.3 (CPU package + GPU)</option><option value="custom">Custom measurement</option></select></div>
+<div class="wide"><label for="scope">Measured power boundary</label><select id="scope"><option value="gpu">GPU board only</option><option value="paired">CPU package + GPU board</option><option value="wall">Full system — wall power</option><option value="other">Other measured component(s)</option></select></div>
+<div><label for="throughput">Effective throughput (tokens/s)</label><input id="throughput" type="number" min=".0001" max="1000000" step="any" value="73.63913439"></div>
+<div><label for="active-power">Average active power (W)</label><input id="active-power" type="number" min="0" max="1000000" step="any" value="74.67945583"></div>
+<div class="wide"><label for="overhead-seconds">Extra overhead per workload (s)</label><input id="overhead-seconds" type="number" min="0" max="86400" step="any" value="0"><span class="help">Preset throughput is tokens divided by complete sustained phase elapsed time, including prompt work and small gaps; leave extra overhead at zero. With a generation-only rate, add expected prompt and other overhead.</span></div>
+</div></div>
+<div class="form-section"><h3>Workload and duty cycle</h3><div class="fields">
+<div><label for="workload-tokens">Generated tokens per workload</label><input id="workload-tokens" type="number" min="1" max="1000000000" step="1" value="1000"></div>
+<div><label for="workloads-day">Workloads per day</label><input id="workloads-day" type="number" min="0" max="1000000" step="1" value="100"></div>
+<div><label for="idle-power">Idle power, same boundary (W)</label><input id="idle-power" type="number" min="0" max="1000000" step="any" value="25.99907328"></div>
+<div><label for="idle-hours">Powered idle hours per day</label><input id="idle-hours" type="number" min="0" max="24" step=".1" value="1"></div>
+<div><label for="days">Projection period (days)</label><input id="days" type="number" min="1" max="36500" step="1" value="30"></div>
+<div><span class="help" style="margin-top:16px">Unallocated hours are assumed to have zero measured power. Set idle hours to zero for workload-only energy.</span></div>
+</div></div><div class="buttonrow"><button class="btn secondary" type="button" id="energy-reset">Reset to GPU preset</button></div>
+</form></div>
+<div class="panel result-panel"><h3>Projected workload energy</h3><div class="scope-label" id="scope-text">GPU board only</div><div class="status neutral" id="energy-profile-note" role="status"></div>
+<div class="metric-grid">
+<div class="metric"><span>Workload duration</span><strong id="energy-duration">—</strong><small id="energy-duration-note">Including specified overhead</small></div>
+<div class="metric"><span>Gross energy per workload</span><strong id="energy-j">—</strong><small id="energy-wh">—</small></div>
+<div class="metric"><span>Energy per generated token</span><strong id="energy-jpt">—</strong><small id="energy-tpj">—</small></div>
+<div class="metric"><span>Estimated daily consumption</span><strong id="energy-daily">—</strong><small id="energy-daily-hours">—</small></div>
+</div>
+<div class="bar-row"><div class="bar-head"><span>Daily energy split</span><span id="energy-daily-label">—</span></div><div class="bar" id="energy-bar"><span id="active-seg" class="segment"></span><span id="idle-seg" class="segment kv"></span></div><div class="legend"><span><b style="background:var(--accent)"></b>Workloads <span id="active-kwh">—</span></span><span><b style="background:#8db9c9"></b>Idle <span id="idle-kwh">—</span></span></div></div>
+<div class="metric"><span>Projected energy over <span id="projection-days" style="display:inline">30</span> days</span><strong id="period-energy">—</strong></div><div class="invalid" id="energy-error" aria-live="polite"></div>
+<div id="energy-warn" class="callout warn">These estimates apply to the selected measured component boundary, not to the entire laptop.</div>
+<details><summary>Formula and interpretation</summary><div class="equation">duration = generated tokens / effective tokens per second + overhead seconds</div><div class="equation">J = average watts × seconds; J/token = J / tokens; kWh = J / 3,600,000</div><div class="equation">daily kWh = workloads × active J / 3,600,000 + idle W × idle hours / 1,000</div><p>All values are gross energy estimates. Power and throughput must describe the same operating condition. The C.6 idle baseline is the 10 seconds before warm-up; preparation activity can bias estimates. Real workload power, latency, duty cycle and cooling fluctuate. Use an actual plug-level wattmeter for whole-system estimates. No cost or battery-life guarantee.</p></details></div>
+</div>
+<div class="panel reference"><h3>Measured sustained-phase inputs</h3><p class="small muted">Presets use the effective throughput (total generated tokens / phase elapsed seconds), not the median decode-only throughput. GPU-only and paired-component scopes are intentionally not combined into a ranking.</p>
+<div class="tablewrap" tabindex="0"><table><thead><tr><th>Configuration</th><th>Boundary</th><th class="num">Tokens</th><th class="num">Effective tok/s</th><th class="num">Avg W</th><th class="num">Gross J/token</th></tr></thead><tbody id="energy-reference"><tr><td>CPU-only</td><td>GPU board</td><td class="num">768</td><td class="num">13.57</td><td class="num">26.07</td><td class="num">1.921</td></tr><tr><td>Hybrid</td><td>GPU board</td><td class="num">1,536</td><td class="num">28.76</td><td class="num">44.09</td><td class="num">1.533</td></tr><tr><td>Full GPU</td><td>GPU board</td><td class="num">1,536</td><td class="num">73.64</td><td class="num">74.68</td><td class="num">1.014</td></tr><tr><td>CPU-only paired</td><td>CPU package + GPU</td><td class="num">768</td><td class="num">14.26</td><td class="num">58.54</td><td class="num">4.105</td></tr></tbody></table></div></div>
+</section>
+
+<section id="hardware"><div class="section-head"><div><h2>Hardware exploration roadmap</h2><p>A permanent destination for future device setup, compatibility and measurements. Planned boards are not represented as tested LLM hosts.</p></div><a class="btn secondary" href="#memory">Compare memory budgets</a></div>
+<div class="hardware-grid">
+<article class="hardware"><span class="pill">Verified</span><h3>Personal PC / WSL2</h3><p>Intel i7-8665U; 23 GiB reported Linux RAM. CPU benchmark complete. Development, experiments and offline analysis.</p><a href="#memory" data-hardware="personal">Estimate CPU memory fit →</a></article>
+<article class="hardware"><span class="pill">Verified</span><h3>Dedicated inference PC</h3><p>Intel i7-7700HQ, 22 GiB RAM, GTX 1060 3 GiB. CPU, hybrid and GPU comparisons complete.</p><a href="#memory" data-hardware="dedicated">Estimate GPU memory fit →</a></article>
+<article class="hardware" id="raspberry-pi-3"><span class="pill planned">Planned / owned</span><h3>Raspberry Pi 3 Model B</h3><p>Inventory and confirm available RAM/OS. Explore small workloads, CPU inference feasibility and sensor gateway tasks.</p><a href="#memory" data-hardware="pi3">Try an illustrative 1 GiB budget →</a></article>
+<article class="hardware" id="raspberry-pi-5"><span class="pill planned">Planned / locate board</span><h3>Raspberry Pi 5 + eGPU</h3><p>Locate board, verify RAM, OS, storage and possible accelerator compatibility. An eGPU experiment is proposed, not an established configuration.</p><a href="#memory" data-hardware="pi5">Try an illustrative 8 GiB budget →</a></article>
+<article class="hardware" id="esp32"><span class="pill planned">Planned / owned</span><h3>ESP32 / ESP32-S3 / camera</h3><p>Confirm exact modules and available memory. Explore telemetry, sensor data, lightweight classification and gateway communication rather than assuming desktop LLM compatibility.</p><a href="#hardware-protocol">View planned measurement protocol →</a></article>
+<article class="hardware" id="arduino"><span class="pill planned">Planned / owned</span><h3>Arduino / Nano / shields</h3><p>Use sensor and actuator interfaces, serial communication and physical I/O. Board-level control is distinct from LLM inference; model execution may reside on a gateway.</p><a href="#hardware-protocol">View planned measurement protocol →</a></article>
+</div>
+<div class="panel reference" id="hardware-protocol"><h3>Future hardware investigation protocol</h3><p class="small muted">Record the exact board, memory, accelerator, runtime and workload for each condition before comparison. Use the same model and prompt only where feasible; distinguish tiny-model or sensor-specific tasks from LLM trials.</p><div class="test-plan"><div><h4>01 · Establish feasibility</h4><p>Inventory board and runtime; measure available RAM and accelerator memory; log successful model loading or failure.</p></div><div><h4>02 · Measure behavior</h4><p>Check latency, throughput, correctness, memory and temperature. Measure component versus wall power and declare the boundary.</p></div><div><h4>03 · Compare trade-offs</h4><p>Record context, quantization, concurrency and energy per completed task. Compare within matched workload and device scope; document constraints and missing data.</p></div></div><div class="callout warn"><strong>Future expansion:</strong> no device tests, eGPU compatibility, performance metrics or power readings are claimed for the Pi, ESP or Arduino inventory. Update this section when evidence becomes available.</div></div>
+</section>
+
+<section id="benchmark"><div class="section-head"><div><h2>Benchmark evidence</h2><p>Matched Experiment C.5/C.7 comparisons. Each configuration completed nine measured trials and three sustained 256-token trials. Generation-rate and end-to-end latency are distinct measures.</p></div></div>
+<div class="panel"><div class="tablewrap" style="margin-top:0"><table><thead><tr><th>Configuration</th><th class="num">Median generation (tok/s)</th><th class="num">Median latency (s)</th><th class="num">Sustained (tok/s)</th></tr></thead><tbody><tr><td>Personal CPU</td><td class="num">7.34</td><td class="num">7.291</td><td class="num">6.82</td></tr><tr><td>Dedicated CPU</td><td class="num">14.00</td><td class="num">3.285</td><td class="num">12.42</td></tr><tr><td>Dedicated hybrid (12/29)</td><td class="num">27.43</td><td class="num">1.479</td><td class="num">29.32</td></tr><tr><td><strong>Dedicated GPU (29/29)</strong></td><td class="num"><strong>77.72</strong></td><td class="num"><strong>0.505</strong></td><td class="num"><strong>74.53</strong></td></tr></tbody></table></div><p class="small muted" style="margin:12px 0 0">Measured with identical Qwen3:1.7B Q4_K_M weights, 4,096 context and four CPU threads. Every hardware configuration had 6/9 content-correct but 0/9 strict quality passes in the controlled protocol. Performance does not measure model intelligence.</p><div class="buttonrow"><a class="btn secondary" href="performance.html" id="benchmark-chart-link">Open interactive Altair chart</a><a class="btn secondary" href="benchmark-summary.csv" id="benchmark-csv-link" download>Download summary CSV</a></div></div>
+</section>
+<footer class="footer"><span>Local AI Systems · December 2026 · Engineering case study</span><span>Client-side calculations only. No local server calls, tracking, or live hardware access.</span></footer>
+</main>
+<script>
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id);
+  const GIB=2**30;
+  const fmt=(value,digits=2)=>value.toLocaleString("en-US",{maximumFractionDigits:digits,minimumFractionDigits:digits});
+  const metric=(id,value)=>{$(id).textContent=value};
+  const whole=new Set(["context","layers","heads","head-dim","parallel","workload-tokens","workloads-day","days"]);
+  function num(id){
+    const el=$(id), val=el.valueAsNumber;
+    const name=document.querySelector('label[for="'+id+'"]')?.textContent||id;
+    if(!Number.isFinite(val)||val<Number(el.min)||val>Number(el.max)||(whole.has(id)&&!Number.isInteger(val))){
+      throw new Error(name+" must be "+(whole.has(id)?"an integer ":"")+"between "+el.min+" and "+el.max+".");
+    }
+    return val;
+  }
+  const modelDefaults={params:2,"weight-bits":5.33,"file-gib":1.26,context:4096,layers:28,heads:8,"head-dim":128,parallel:1,"weight-offload":100,"kv-offload":100};
+  const hardwareProfiles={
+    dedicated:{ram:22,vram:3,"ram-reserve":4,"vram-reserve":.3,"cpu-overhead":1,"gpu-overhead":.25,"weight-offload":100,"kv-offload":100},
+    personal:{ram:23,vram:0,"ram-reserve":4,"vram-reserve":0,"cpu-overhead":1,"gpu-overhead":0,"weight-offload":0,"kv-offload":0},
+    pi3:{ram:1,vram:0,"ram-reserve":.3,"vram-reserve":0,"cpu-overhead":.2,"gpu-overhead":0,"weight-offload":0,"kv-offload":0},
+    pi5:{ram:8,vram:0,"ram-reserve":1.5,"vram-reserve":0,"cpu-overhead":.5,"gpu-overhead":0,"weight-offload":0,"kv-offload":0}
+  };
+  const sourceProfiles={
+    gpu:{scope:"gpu",tokens:1536,duration:20.85847306251526,power:74.67945582579777,idle:25.99907327736684,desc:"Measured preset: C.6 full-GPU sustained phase; GPU board only."},
+    hybrid:{scope:"gpu",tokens:1536,duration:53.40261220932007,power:44.08688597367361,idle:25.89759091012113,desc:"Measured preset: C.6 hybrid sustained phase; GPU board only."},
+    cpu:{scope:"gpu",tokens:768,duration:56.57590699195862,power:26.071620689567997,idle:25.905065092518942,desc:"Measured preset: C.6 CPU-only sustained phase; idle GPU board remains powered."},
+    paired:{scope:"paired",tokens:768,duration:53.85971999168396,power:58.53668383320445,idle:37.114595136617076,desc:"Measured preset: C.6.3 CPU-only paired phase; CPU package + GPU board."}
+  };
+  const scopeNames={gpu:"GPU board only",paired:"CPU package + GPU board",wall:"Whole system — wall power",other:"Other measured component(s)"};
+  function memoryMath(p){
+    const weights=p.override?p.file:p.params*1e9*p.bits/8/GIB;
+    const kv=2*p.layers*p.heads*p.dim*p.context*p.parallel*p.kvBytes/GIB;
+    const cw=weights*(1-p.wGpu),gw=weights*p.wGpu,ck=kv*(1-p.kvGpu),gk=kv*p.kvGpu;
+    const gpuUsed=(gw>0||gk>0), gpuExtra=gpuUsed?p.gpuOver:0;
+    const cpu=cw+ck+p.cpuOver,gpu=gw+gk+gpuExtra;
+    const cb=p.ram-p.ramReserve,gb=p.vram-p.vramReserve;
+    if(cb<0||gb<0)throw new Error("Reserved memory cannot exceed total accessible memory.");
+    const cpuFits=cpu<=cb+1e-9,gpuFits=gpu<=gb+1e-9;
+    const tight=(cpu>0&&cb>0&&((cb-cpu)/cb<.10))||(gpuUsed&&gb>0&&((gb-gpu)/gb<.10));
+    const state=cpuFits&&gpuFits?(tight?"tight":"fit"):"no-fit";
+    return {weights,kv,cw,gw,ck,gk,cpu,gpu,cb,gb,gpuExtra,cpuExtra:p.cpuOver,cpuFits,gpuFits,gpuUsed,state};
+  }
+  function energyMath(p){
+    const seconds=p.tokens/p.throughput+p.overhead, j=p.watts*seconds, wh=j/3600,jpt=j/p.tokens;
+    const activeHours=p.workloads*seconds/3600,validDaily=activeHours+p.idleHours<=24+1e-9;
+    const activeKwh=j*p.workloads/3600000, idleKwh=p.idleWatts*p.idleHours/1000,daily=activeKwh+idleKwh;
+    return{seconds,j,wh,jpt,activeHours,validDaily,activeKwh,idleKwh,daily,period:daily*p.days};
+  }
+  window.AILabMath={memoryMath,energyMath,sourceProfiles};
+  function getMemory(){
+    const override=$("override").checked;
+    return {override,file:override?num("file-gib"):0,params:override?0:num("params"),bits:override?0:num("weight-bits"),context:num("context"),layers:num("layers"),heads:num("heads"),dim:num("head-dim"),kvBytes:Number($("kv-bytes").value),parallel:num("parallel"),wGpu:num("weight-offload")/100,kvGpu:num("kv-offload")/100,ram:num("ram"),vram:num("vram"),ramReserve:num("ram-reserve"),vramReserve:num("vram-reserve"),cpuOver:num("cpu-overhead"),gpuOver:num("gpu-overhead")};
+  }
+  function setStatus(id,text,kind=""){
+    $(id).textContent=text;
+    $(id).className="status"+(kind?" "+kind:"");
+  }
+  function setBar(prefix,vals,required,budget){
+    const scale=Math.max(required,budget,.000001);
+    const labels=["weight","kv","extra"];
+    vals.forEach((v,i)=>{$(prefix+"-"+labels[i]+"-seg").style.width=(100*v/scale)+"%";});
+    const text=fmt(required)+" / "+fmt(budget)+" GiB";
+    metric(prefix+"-bar-label",text);
+    $(prefix+"-bar").setAttribute("aria-label",prefix.toUpperCase()+" estimated requirement "+text);
+  }
+  let memoryResult=null;
+  function updateMemory(){
+    const useOverride=$("override").checked;
+    $("file-gib").disabled=!useOverride;
+    $("params").disabled=useOverride;
+    $("weight-bits").disabled=useOverride;
+    try{
+      const p=getMemory(),r=memoryMath(p);
+      memoryResult={...r,context:p.context,hardware:$("hardware-preset").options[$("hardware-preset").selectedIndex].text};
+      $("memory-error").textContent="";
+      if(r.state==="no-fit"){
+        const fail=[!r.cpuFits?"RAM":null,!r.gpuFits?"VRAM":null].filter(Boolean).join(" and ");
+        setStatus("memory-status","Estimated over budget — "+fail+" requirement exceeds available memory.","bad");
+      }else if(r.state==="tight"){
+        setStatus("memory-status","Estimated fit — less than 10% headroom on at least one used device.","warn");
+      }else{
+        setStatus("memory-status","Estimated fit — within the entered RAM and VRAM budgets.");
+      }
+      metric("out-weights",fmt(r.weights)+" GiB");
+      metric("weight-method",p.override?"Actual file-size input":"Effective-bit approximation");
+      metric("out-kv",fmt(r.kv)+" GiB");metric("out-kv-mib",fmt(r.kv*1024,1)+" MiB");
+      metric("out-cpu",fmt(r.cpu)+" GiB");metric("out-cpu-budget","Budget "+fmt(r.cb)+" GiB · headroom "+fmt(r.cb-r.cpu)+" GiB");
+      metric("out-gpu",fmt(r.gpu)+" GiB");metric("out-gpu-budget",r.gpuUsed?"Budget "+fmt(r.gb)+" GiB · headroom "+fmt(r.gb-r.gpu)+" GiB":"No GPU allocation requested");
+      setBar("cpu",[r.cw,r.ck,r.cpuExtra],r.cpu,r.cb);setBar("gpu",[r.gw,r.gk,r.gpuExtra],r.gpu,r.gb);
+      $("add-scenario").disabled=scenarios.length>=8;
+    }catch(e){
+      memoryResult=null;setStatus("memory-status","Enter valid model and hardware values.","warn");metric("memory-error",e.message);
+      for(const id of ["out-weights","out-kv","out-cpu","out-gpu","out-kv-mib","out-cpu-budget","out-gpu-budget","weight-method","cpu-bar-label","gpu-bar-label"])metric(id,"—");
+      for(const id of ["cpu-weight-seg","cpu-kv-seg","cpu-extra-seg","gpu-weight-seg","gpu-kv-seg","gpu-extra-seg"])$(id).style.width="0";
+      $("add-scenario").disabled=true;
+    }
+  }
+  function fields(obj){for(const [k,v] of Object.entries(obj))$(k).value=v;}
+  function applyModel(v){
+    if(v==="qwen"){fields({params:2,"weight-bits":5.33,"file-gib":1.26,layers:28,heads:8,"head-dim":128});$("override").checked=true;$("kv-bytes").value="2";}
+    updateMemory();
+  }
+  function applyHardware(v){if(hardwareProfiles[v])fields(hardwareProfiles[v]);updateMemory();}
+  const scenarios=[];
+  function renderScenarios(){
+    const tbody=$("scenario-body");tbody.replaceChildren();
+    const labels={"fit":"Within estimate","tight":"Limited headroom","no-fit":"Over budget"};
+    scenarios.forEach((r,i)=>{
+      const tr=document.createElement("tr");
+      const vals=[r.name,fmt(r.context,0),fmt(r.cpu)+" / "+fmt(r.cb)+" GiB",fmt(r.gpu)+" / "+fmt(r.gb)+" GiB",labels[r.state]];
+      vals.forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if([1,2,3].includes(j))td.className="num";tr.append(td);});
+      const td=document.createElement("td"),b=document.createElement("button");b.type="button";b.textContent="Remove";b.className="btn secondary remove";b.setAttribute("aria-label","Remove "+r.name);b.addEventListener("click",()=>{scenarios.splice(i,1);renderScenarios();});td.append(b);tr.append(td);tbody.append(tr);
+    });
+    metric("scenario-feedback",scenarios.length?scenarios.length+" / 8 scenarios saved for comparison. Estimates are not measurements.":"No saved scenarios yet.");
+    $("add-scenario").disabled=!memoryResult||scenarios.length>=8;
+    $("clear-scenarios").disabled=!scenarios.length;
+  }
+  $("memory-form").addEventListener("input",e=>{
+    const id=e.target.id;
+    if(id==="model-preset"){applyModel(e.target.value);return;}
+    if(id==="hardware-preset"){applyHardware(e.target.value);return;}
+    if(["params","weight-bits","file-gib","layers","heads","head-dim","override"].includes(id))$("model-preset").value="custom";
+    if(["ram","vram","ram-reserve","vram-reserve"].includes(id))$("hardware-preset").value="custom";
+    updateMemory();
+  });
+  $("memory-form").addEventListener("submit",e=>e.preventDefault());
+  $("memory-reset").addEventListener("click",()=>{fields(modelDefaults);$("model-preset").value="qwen";$("hardware-preset").value="dedicated";$("kv-bytes").value="2";$("override").checked=true;applyHardware("dedicated");});
+  $("add-scenario").addEventListener("click",()=>{if(!memoryResult||scenarios.length>=8)return;const name=$("scenario-name").value.trim()||memoryResult.hardware.split(" — ")[0]+" · "+fmt(memoryResult.context,0)+" ctx";scenarios.push({...memoryResult,name});$("scenario-name").value="";renderScenarios();});
+  $("clear-scenarios").addEventListener("click",()=>{scenarios.length=0;renderScenarios();});
+  document.querySelectorAll("[data-hardware]").forEach(a=>a.addEventListener("click",()=>{$("hardware-preset").value=a.dataset.hardware;applyHardware(a.dataset.hardware);}));
+
+  function getEnergy(){return{tokens:num("workload-tokens"),throughput:num("throughput"),overhead:num("overhead-seconds"),watts:num("active-power"),idleWatts:num("idle-power"),workloads:num("workloads-day"),idleHours:num("idle-hours"),days:num("days"),scope:$("scope").value};}
+  function displayTime(s){return s>=3600?fmt(s/3600)+" h":s>=60?fmt(s/60)+" min":fmt(s)+" s";}
+  function displayKwh(n){return n.toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:6})+" kWh";}
+  function displayWh(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4})+" Wh";}
+  function updateEnergy(){
+    const profile=sourceProfiles[$("energy-preset").value];
+    metric("scope-text",scopeNames[$("scope").value]);
+    setStatus("energy-profile-note",profile?profile.desc:"Custom inputs — verify that rate and power describe the same boundary and workload.","neutral");
+    metric("energy-warn",$("scope").value==="wall"?"Whole-system projection is valid only if active and idle readings are actual wall-power measurements. The page does not measure them.":"These estimates apply to the selected measured component boundary, not to the entire laptop.");
+    try{
+      const p=getEnergy(),r=energyMath(p);
+      metric("energy-duration",displayTime(r.seconds));metric("energy-j",fmt(r.j)+" J");metric("energy-wh",displayWh(r.wh));
+      metric("energy-jpt",fmt(r.jpt,3)+" J/token");metric("energy-tpj",r.jpt>0?fmt(1/r.jpt,3)+" tokens/J":"Not defined at 0 J/token");
+      metric("projection-days",fmt(p.days,0));
+      if(!r.validDaily){
+        metric("energy-error","Daily schedule exceeds 24 hours ("+fmt(r.activeHours+p.idleHours)+" h). Reduce the workload count or idle hours; per-workload results remain valid.");
+        for(const id of ["energy-daily","energy-daily-hours","energy-daily-label","active-kwh","idle-kwh","period-energy"])metric(id,"—");
+        $("active-seg").style.width="0";$("idle-seg").style.width="0";
+      }else{
+        metric("energy-error","");metric("energy-daily",displayKwh(r.daily));metric("energy-daily-hours",fmt(r.activeHours)+" h active + "+fmt(p.idleHours,1)+" h idle");
+        metric("energy-daily-label",displayKwh(r.daily));metric("active-kwh",displayKwh(r.activeKwh));metric("idle-kwh",displayKwh(r.idleKwh));metric("period-energy",displayKwh(r.period));
+        const base=Math.max(r.daily,1e-12);$("active-seg").style.width=(r.activeKwh/base*100)+"%";$("idle-seg").style.width=(r.idleKwh/base*100)+"%";
+        $("energy-bar").setAttribute("aria-label","Daily measured-boundary energy split: "+displayKwh(r.activeKwh)+" workload and "+displayKwh(r.idleKwh)+" idle");
+      }
+    }catch(e){
+      metric("energy-error",e.message);
+      for(const id of ["energy-duration","energy-j","energy-wh","energy-jpt","energy-tpj","energy-daily","energy-daily-hours","energy-daily-label","active-kwh","idle-kwh","period-energy"])metric(id,"—");
+      $("active-seg").style.width="0";$("idle-seg").style.width="0";
+    }
+  }
+  function applyEnergy(v){
+    const p=sourceProfiles[v];
+    if(p){$("scope").value=p.scope;fields({"throughput":p.tokens/p.duration,"active-power":p.power,"idle-power":p.idle,"overhead-seconds":0});}
+    updateEnergy();
+  }
+  $("energy-form").addEventListener("input",e=>{
+    const id=e.target.id;if(id==="energy-preset"){applyEnergy(e.target.value);return;}
+    if(["scope","throughput","active-power","idle-power","overhead-seconds"].includes(id))$("energy-preset").value="custom";
+    updateEnergy();
+  });
+  $("energy-form").addEventListener("submit",e=>e.preventDefault());
+  $("energy-reset").addEventListener("click",()=>{$("energy-preset").value="gpu";fields({"workload-tokens":1000,"workloads-day":100,"idle-hours":1,days:30});applyEnergy("gpu");});
+  $("download-diagram").addEventListener("click",()=>{
+    const svg=document.querySelector(".diagram svg");
+    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}));
+    const link=document.createElement("a");link.href=url;link.download="local-ai-architecture.svg";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  updateMemory();renderScenarios();applyEnergy("gpu");
+})();
+</script>
+</body>
+</html>

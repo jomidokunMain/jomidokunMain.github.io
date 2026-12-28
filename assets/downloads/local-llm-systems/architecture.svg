@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Local AI system architecture: tested setup and proposed expansion</title>
+  <desc id="archDesc">Two separately tested local inference hosts use loopback HTTP and export benchmarks to offline analysis. A proposed authenticated LAN connects a development workstation to a GPU server and a future Raspberry Pi gateway and microcontrollers. Dashed connections are not deployed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#376e67"/></marker>
+    <marker id="futureArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#9a6b35"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#243b3a} .label{font-size:13px;fill:#536b67}.heading{font-size:19px;font-weight:700}.boxTitle{font-size:17px;font-weight:700}.sub{font-size:14px;fill:#536b67}.small{font-size:12px;fill:#536b67}.state{font-size:13px;font-weight:700;letter-spacing:1.2px}.solid{fill:none;stroke:#376e67;stroke-width:2.2;marker-end:url(#arrow)}.planned{fill:none;stroke:#9a6b35;stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#futureArrow)}.futureBox{fill:#fff9ef;stroke:#b98c55;stroke-width:1.6;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1120" height="620" rx="18" fill="#f7faf8"/>
+  <text x="28" y="32" class="heading">Verified local testbeds</text><text x="1092" y="32" text-anchor="end" class="state" fill="#376e67">IMPLEMENTED</text>
+  <rect x="28" y="49" width="508" height="222" rx="12" fill="#e9f2fe" stroke="#a9bfd7"/>
+  <rect x="584" y="49" width="508" height="222" rx="12" fill="#e7f4ef" stroke="#a1c6b6"/>
+  <text x="48" y="77" class="boxTitle">Personal PC · WSL2 Ubuntu</text><text x="604" y="77" class="boxTitle">Dedicated PC · Native Ubuntu</text>
+  <text x="48" y="99" class="sub">i7-8665U · 23 GiB exposed RAM · CPU test</text><text x="604" y="99" class="sub">i7-7700HQ · 22 GiB RAM · GTX 1060 (3 GiB)</text>
+  <g fill="#fff" stroke="#acbfcd"><rect x="48" y="120" width="135" height="69" rx="8"/><rect x="219" y="120" width="142" height="69" rx="8"/><rect x="397" y="120" width="119" height="69" rx="8"/></g>
+  <g fill="#fff" stroke="#a1c6b6"><rect x="604" y="120" width="135" height="69" rx="8"/><rect x="775" y="120" width="142" height="69" rx="8"/><rect x="953" y="120" width="119" height="69" rx="8"/></g>
+  <g text-anchor="middle"><text x="115.5" y="146" class="boxTitle">Python client</text><text x="115.5" y="167" class="small">benchmark</text><text x="290" y="146" class="boxTitle">Ollama /</text><text x="290" y="168" class="sub">llama.cpp</text><text x="456.5" y="146" class="boxTitle">GGUF</text><text x="456.5" y="167" class="small">Qwen3 weights</text>
+  <text x="671.5" y="146" class="boxTitle">Python client</text><text x="671.5" y="167" class="small">benchmark</text><text x="846" y="146" class="boxTitle">Ollama /</text><text x="846" y="168" class="sub">llama.cpp CUDA</text><text x="1012.5" y="146" class="boxTitle">GGUF</text><text x="1012.5" y="167" class="small">Qwen3 weights</text></g>
+  <path class="solid" d="M183 155H217"/><path class="solid" d="M361 155H395"/><path class="solid" d="M739 155H773"/><path class="solid" d="M917 155H951"/>
+  <text x="48" y="212" class="label">Loopback HTTP • independent server and client</text><text x="604" y="212" class="label">Loopback HTTP • CPU / hybrid / GPU inference</text>
+  <text x="48" y="239" class="sub">Local output + timing records</text><text x="604" y="239" class="sub">Local records + NVIDIA telemetry + Intel RAPL</text>
+  <path class="solid" d="M282 271V291H403V315"/><path class="solid" d="M838 271V291H717V315"/>
+  <rect x="333" y="316" width="454" height="75" rx="11" fill="#fff" stroke="#9ab6ac"/>
+  <text x="560" y="341" class="boxTitle" text-anchor="middle">Offline analysis &amp; evidence</text><text x="560" y="362" class="sub" text-anchor="middle">JSONL / CSV → Polars → Altair → portfolio</text><text x="560" y="379" class="small" text-anchor="middle">Quality, throughput, latency, memory, power</text>
+  <path d="M28 412H1092" stroke="#a7b8b2" stroke-dasharray="5 5"/>
+  <text x="28" y="440" class="heading">Proposed connected / embedded lab</text><text x="1092" y="440" text-anchor="end" class="state" fill="#9a6b35">NOT DEPLOYED</text>
+  <rect x="28" y="457" width="205" height="84" rx="10" class="futureBox"/><rect x="282" y="457" width="190" height="84" rx="10" class="futureBox"/><rect x="522" y="457" width="205" height="84" rx="10" class="futureBox"/><rect x="777" y="457" width="315" height="84" rx="10" class="futureBox"/>
+  <g text-anchor="middle"><text x="130.5" y="486" class="boxTitle">Development PC</text><text x="130.5" y="508" class="sub">client / applications</text><text x="377" y="486" class="boxTitle">Authenticated LAN</text><text x="377" y="508" class="sub">API + access control</text><text x="624.5" y="486" class="boxTitle">Inference server</text><text x="624.5" y="508" class="sub">dedicated GTX 1060</text><text x="934.5" y="486" class="boxTitle">Edge gateway + devices</text><text x="934.5" y="508" class="sub">Raspberry Pi / ESP32 / Arduino</text><text x="934.5" y="525" class="small">sensor I/O and possible small-model tests</text></g>
+  <path class="planned" d="M233 497H280"/><path class="planned" d="M472 497H520"/><path class="planned" d="M727 497H775"/>
+  <path d="M29 572H62" stroke="#376e67" stroke-width="2.5"/><text x="72" y="577" class="label">Tested local flow</text><path d="M260 572H293" stroke="#9a6b35" stroke-width="2.5" stroke-dasharray="7 5"/><text x="303" y="577" class="label">Planned connection, not operational</text>
+  <text x="28" y="602" class="small">No public inference endpoint. Security review and device compatibility checks precede network or hardware expansion.</text>
+</svg>
